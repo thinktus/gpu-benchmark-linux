@@ -12,9 +12,9 @@ GPU Benchmark Linux 0.4.4：CUDA 算力与显存带宽基准、实时监控、HT
 #    gpu-benchmark-linux_0.4.4_amd64.deb.part1
 #    gpu-benchmark-linux_0.4.4_amd64.deb.part2
 
-# 2. 合并并校验大小（应为 2716572050 字节）
-cat gpu-benchmark-linux_0.4.4_amd64.deb.part{0,1,2} > gpu-benchmark-linux_0.4.4_amd64.deb
-stat -c '%s' gpu-benchmark-linux_0.4.4_amd64.deb   # 期望 2716572050
+# 2. 合并并校验大小（应为 2716572050 字节），仓库内也提供 merge_parts.sh
+bash merge_parts.sh
+# 或手动：cat gpu-benchmark-linux_0.4.4_amd64.deb.part{0,1,2} > gpu-benchmark-linux_0.4.4_amd64.deb
 
 # 3. 安装
 sudo apt install ./gpu-benchmark-linux_0.4.4_amd64.deb
@@ -24,8 +24,6 @@ gpu-benchmark-linux --test env       # 环境体检
 gpu-benchmark-linux --test cuda      # CUDA 基准
 gpu-benchmark-linux --test model     # LLM + SD 推理（首次需联网下权重）
 ```
-
-仓库内也提供了 `merge_parts.sh` 可一键完成合并与校验。
 
 ## 关于模型权重下载
 
@@ -37,6 +35,7 @@ gpu-benchmark-linux --test model     # LLM + SD 推理（首次需联网下权�
 - `archive/`：原始 tar.gz 归档
 - `使用说明.md` — 详细命令与参数
 - `验证结果.md` — 本机实测数据（RTX 4060 Laptop，CUDA 矩阵乘法 5449.66 GFLOPS，model 测试 2/2 成功）
+- `merge_parts.sh` — 分卷合并与大小校验脚本
 
 ## 环境要求
 
